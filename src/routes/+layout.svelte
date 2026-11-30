@@ -2,12 +2,18 @@
 	import type { LayoutProps } from './$types';
     import "../app.css";
 	import './layout.css';
+    import '#lib/transitions/home-screen.css';
     import InfoBar from '#lib/components/InfoBar.svelte';
     import HomeBar from '#lib/components/HomeBar.svelte';
     import { afterNavigate } from '$app/navigation';
+    import { registerHomeScreenTransition } from '../lib/transitions/home-screen';
 
 	let { children }: LayoutProps = $props();
 	let currentPage = $state("/");
+    let captureWholePage = $state(false);
+    registerHomeScreenTransition((capture) => {
+        captureWholePage = capture;
+    });
     afterNavigate(((p) => {
       currentPage = p?.to?.route?.id ?? "/";
     }));
@@ -18,7 +24,7 @@
         <enhanced:img class="welcome-image select-none" src="#lib/images/desk.jpg" alt="Desk" />
     </div>
     <div class="phone-border">
-        <div class="phone-inside">
+        <div class="phone-inside" class:phone-screen-capture={!captureWholePage}>
            	<main class="phone-contents">
                 <InfoBar {currentPage} />
         		{@render children()}
@@ -80,4 +86,5 @@
 		overflow: hidden;
 		background-color: #111111;
 	}
+
 </style>

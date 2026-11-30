@@ -5,7 +5,7 @@
     let time: string = $state("");
     let date: string = $state("");
 
-    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     function updateTimeLoop() {
         let now = new Date();
@@ -27,7 +27,7 @@
         <enhanced:img class="wallpaper select-none" src="#lib/images/wallpaper.jpg" alt="Wallpaper" />
     </div>
     <div class="mt-20 flex flex-col items-center text-white">
-        <p class="font-semibold">
+        <p class="font-semibold text-lg">
             {date}
         </p>
        	<p class="clock opacity-100" style="line-height: 0.9;">

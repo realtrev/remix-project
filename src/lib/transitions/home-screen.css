@@ -1,0 +1,52 @@
+.phone-screen-capture {
+	view-transition-name: phone-screen;
+}
+
+.info-bar {
+	view-transition-name: info-bar;
+}
+
+::view-transition-group(phone-screen) {
+	overflow: clip;
+	border-radius: 58px;
+	z-index: 1;
+}
+
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+::view-transition-group(info-bar) {
+	animation: none;
+	z-index: 2;
+}
+
+::view-transition-old(info-bar),
+::view-transition-new(info-bar) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+::view-transition-old(phone-screen) {
+	animation: home-screen-slide-up 550ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	z-index: 1;
+}
+
+::view-transition-new(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
+@keyframes home-screen-slide-up {
+	to {
+		transform: translateY(-100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(phone-screen) {
+		animation: none;
+	}
+}

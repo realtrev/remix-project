@@ -13,7 +13,7 @@
     updateTimeLoop();
 </script>
 
-<div class="w-full flex items-center justify-center h-14 absolute" onclick={() => {
+<div class="info-bar w-full flex items-center justify-center h-14 absolute" onclick={() => {
   if (currentPage === "/home") goto("/");
 }}>
     <div class="bg-black h-10 rounded-full" style="width: 150px">

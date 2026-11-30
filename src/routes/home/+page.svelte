@@ -1,4 +1,5 @@
 <script lang="ts">
+    import App from "#lib/components/App.svelte";
     import LabeledApp from "#lib/components/LabeledApp.svelte";
 </script>
 
@@ -11,24 +12,16 @@
     <div class="bg-image">
         <enhanced:img class="wallpaper select-none opacity-80" src="#lib/images/wallpaper.jpg" alt="Wallpaper" />
     </div>
-    <div class="absolute w-full h-full -z-20 backdrop-blur-xl" style="border-radius: 58px;">
-
-    </div>
-    <div class="w-full">
+    <div class="w-full justify-between flex flex-col h-full">
         <div class="grid gap-x-8 gap-y-6 grid-cols-4 w-full mt-24 px-6">
-            <LabeledApp label="Instagram" link="/apps/instagram" />
-            <LabeledApp label="YouTube" link="/apps/youtube" />
+            <LabeledApp label="Instagram" link="/apps/instagram" icon="instagram.png" />
+            <LabeledApp label="YouTube" link="/apps/youtube" icon="youtube.png" />
             <LabeledApp label="Camera" link="/apps/camera" />
             <LabeledApp label="Notes" link="/apps/notes" />
 
             <LabeledApp label="Slides" link="/apps/slides" />
             <LabeledApp label="Settings" link="/apps/settings" />
-            <LabeledApp label="Settings" link="/apps/settings" />
-            <LabeledApp label="Settings" link="/apps/settings" />
-
-            <LabeledApp label="Settings" link="/apps/settings" />
-            <LabeledApp label="Settings" link="/apps/settings" />
-            <LabeledApp label="Settings" link="/apps/settings" />
+            <LabeledApp label="Giggles" link="https://googlegiggles.com" />
             <LabeledApp label="Settings" link="/apps/settings" />
 
             <LabeledApp label="Settings" link="/apps/settings" />
@@ -40,6 +33,19 @@
             <LabeledApp label="Settings" link="/apps/settings" />
             <LabeledApp label="Settings" link="/apps/settings" />
             <LabeledApp label="Settings" link="/apps/settings" />
+
+            <LabeledApp label="Settings" link="/apps/settings" />
+            <LabeledApp label="Settings" link="/apps/settings" />
+            <LabeledApp label="Settings" link="/apps/settings" />
+            <LabeledApp label="Settings" link="/apps/settings" />
+        </div>
+        <div class="w-full p-2 flex items-center justify-center">
+            <div class="gradient-border grid gap-x-8 grid-cols-4 w-full bg-white/40 py-6 px-4" style="border-radius: 45px;">
+                <App link="/apps/settings" />
+                <App link="/apps/settings" />
+                <App link="/apps/settings" />
+                <App link="/apps/settings" />
+            </div>
         </div>
     </div>
 </section>
@@ -69,5 +75,7 @@
 		height: 100%;
 		object-fit: fill;
 		user-select: none;
+        filter: blur(24px);
+        transform: scale(1.08);
 	}
 </style>
