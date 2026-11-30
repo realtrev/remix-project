@@ -1,0 +1,64 @@
+<script lang="ts">
+    import { goto } from "$app/navigation";
+    import InfoBar from "#lib/components/InfoBar.svelte";
+
+    let time: String = $state("");
+
+    function updateTimeLoop() {
+        let now = new Date();
+        time = `${now.getHours()}:${now.getMinutes()}`;
+        setTimeout(updateTimeLoop, 1000);
+    }
+
+    updateTimeLoop();
+</script>
+
+<svelte:head>
+	<title>Home</title>
+	<meta name="description" />
+</svelte:head>
+
+<section class="select-none cursor-pointer" onclick={() => {
+    console.log('hi');
+    goto("/home")
+    }}>
+    <InfoBar />
+    <div>
+       	<h1 class="clock opacity-100 text-white">
+       	    home
+       	</h1>
+    </div>
+</section>
+
+<style>
+	section {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		flex-grow: 1;
+		flex: 0.6;
+		width: 100%;
+		height: 100%;
+	}
+
+	.clock {
+	    font-size: 112px;
+		font-weight: 350;
+	}
+
+	.bg-image {
+        width: 100%;
+		height: 100%;
+		z-index: -50;
+		position: absolute;
+		overflow: hidden;
+		background-color: #111111;
+	}
+
+	.wallpaper {
+	    width: 100%;
+		height: 100%;
+		object-fit: fill;
+		user-select: none;
+	}
+</style>

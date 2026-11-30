@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types';
+    import "../app.css";
 	import './layout.css';
 
 	let { children }: LayoutProps = $props();
@@ -7,11 +8,11 @@
 
 <div class="app">
     <div class="bg">
-        <enhanced:img class="welcome-image" src="#lib/images/desk.jpg" alt="Desk" />
+        <enhanced:img class="welcome-image select-none" src="#lib/images/desk.jpg" alt="Desk" />
     </div>
     <div class="phone-border">
         <div class="phone-inside">
-           	<main>
+           	<main class="phone-contents">
         		{@render children()}
         	</main>
         </div>
@@ -19,25 +20,32 @@
 </div>
 
 <style>
+    .phone-contents {
+        position: relative;
+    }
+
+    main {
+        width: 100%;
+        height: 100%;
+    }
+
     .phone-border {
-        width: 450px;
+        width: 432px;
         height: 900px;
         border-radius: 70px;
         background-color: black;
         z-index: 20;
         display: flex;
-        margin: 10px;
         box-shadow: 20px 20px 50px 10px #00000099;
     }
 
     .phone-inside {
         width: 100%;
-        border-radius: 60px;
+        border-radius: 58px;
         background-color: white;
         z-index: 20;
-        margin: 10px;
-        overflow-x: hidden;
-        overflow-y: scroll;
+        margin: 12px;
+        overflow: hidden;
     }
 
 	.app {
