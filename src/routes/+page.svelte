@@ -2,11 +2,15 @@
     import { goto } from "$app/navigation";
     import InfoBar from "#lib/components/InfoBar.svelte";
 
-    let time: String = $state("");
+    let time: string = $state("");
+    let date: string = $state("");
 
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     function updateTimeLoop() {
         let now = new Date();
-        time = `${now.getHours()}:${now.getMinutes()}`;
+        time = `${now.getHours()}:${now.getMinutes().toString().padStart(2, "0")}`;
+        date = `${weekdays[now.getDay()]} ${months[now.getMonth()]} ${now.getDate()}`
         setTimeout(updateTimeLoop, 1000);
     }
 
@@ -18,18 +22,17 @@
 	<meta name="description" />
 </svelte:head>
 
-<section class="select-none cursor-pointer" onclick={() => {
-    console.log('hi');
-    goto("/home")
-    }}>
+<section class="select-none cursor-pointer" onclick={() => goto("/home")}>
     <div class="bg-image">
         <enhanced:img class="wallpaper select-none" src="#lib/images/wallpaper.jpg" alt="Wallpaper" />
     </div>
-    <InfoBar />
-    <div>
-       	<h1 class="clock opacity-100 text-white">
+    <div class="mt-20 flex flex-col items-center text-white">
+        <p class="font-semibold">
+            {date}
+        </p>
+       	<p class="clock opacity-100" style="line-height: 0.9;">
        	    {time}
-       	</h1>
+       	</p>
     </div>
 </section>
 

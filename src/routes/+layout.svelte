@@ -2,8 +2,15 @@
 	import type { LayoutProps } from './$types';
     import "../app.css";
 	import './layout.css';
+    import InfoBar from '#lib/components/InfoBar.svelte';
+    import HomeBar from '#lib/components/HomeBar.svelte';
+    import { afterNavigate } from '$app/navigation';
 
 	let { children }: LayoutProps = $props();
+	let currentPage = $state("/");
+    afterNavigate(((p) => {
+      currentPage = p?.to?.route?.id ?? "/";
+    }));
 </script>
 
 <div class="app">
@@ -13,7 +20,9 @@
     <div class="phone-border">
         <div class="phone-inside">
            	<main class="phone-contents">
+                <InfoBar {currentPage} />
         		{@render children()}
+                <HomeBar {currentPage} />
         	</main>
         </div>
     </div>
