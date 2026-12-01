@@ -10,10 +10,7 @@
 
 	let { children }: LayoutProps = $props();
 	let currentPage = $state("/");
-    let captureWholePage = $state(false);
-    registerHomeScreenTransition((capture) => {
-        captureWholePage = capture;
-    });
+    registerHomeScreenTransition();
     afterNavigate(((p) => {
       currentPage = p?.to?.route?.id ?? "/";
     }));
@@ -24,7 +21,7 @@
         <enhanced:img class="welcome-image select-none" src="#lib/images/desk.jpg" alt="Desk" />
     </div>
     <div class="phone-border">
-        <div class="phone-inside" class:phone-screen-capture={!captureWholePage}>
+        <div class="phone-inside">
            	<main class="phone-contents">
                 <InfoBar {currentPage} />
         		{@render children()}

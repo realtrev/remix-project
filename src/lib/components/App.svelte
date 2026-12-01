@@ -1,7 +1,7 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
 
-    let { link, icon = "none.jpg" }: {link: string, icon?: string} = $props();
+    let { link, icon = "settings.png" }: {link: string, icon?: string} = $props();
 
     console.log("#lib/images/icons/" + icon);
 

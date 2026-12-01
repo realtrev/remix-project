@@ -9,7 +9,7 @@
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     function updateTimeLoop() {
         let now = new Date();
-        time = `${now.getHours()}:${now.getMinutes().toString().padStart(2, "0")}`;
+        time = `${now.getHours() > 12 ? now.getHours() % 12 : now.getHours()}:${now.getMinutes().toString().padStart(2, "0")}`;
         date = `${weekdays[now.getDay()]} ${months[now.getMonth()]} ${now.getDate()}`
         setTimeout(updateTimeLoop, 1000);
     }

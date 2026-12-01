@@ -1,4 +1,4 @@
-.phone-screen-capture {
+.phone-inside {
 	view-transition-name: phone-screen;
 }
 
@@ -28,25 +28,127 @@
 	mix-blend-mode: normal;
 }
 
-::view-transition-old(phone-screen) {
-	animation: home-screen-slide-up 550ms cubic-bezier(0.32, 0.72, 0, 1) both;
+html.home-screen-exit::view-transition-old(phone-screen) {
+	animation: home-screen-collapse 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
 	z-index: 1;
 }
 
-::view-transition-new(phone-screen) {
+html.home-screen-exit::view-transition-new(phone-screen) {
 	animation: none;
 	mix-blend-mode: normal;
 	z-index: 0;
 }
 
-@keyframes home-screen-slide-up {
+html.lock-screen-enter::view-transition-old(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
+html.lock-screen-enter::view-transition-new(phone-screen) {
+	animation: lock-screen-slide-down 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	mix-blend-mode: normal;
+	z-index: 1;
+}
+
+html.lock-screen-exit::view-transition-old(phone-screen) {
+	animation: lock-screen-slide-up 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	z-index: 1;
+}
+
+html.lock-screen-exit::view-transition-new(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
+html.note-screen-enter::view-transition-old(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
+html.note-screen-enter::view-transition-new(phone-screen) {
+	animation: notes-slide-in 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	mix-blend-mode: normal;
+	z-index: 1;
+}
+
+html.note-screen-exit::view-transition-old(phone-screen) {
+	animation: notes-slide-out 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	z-index: 1;
+}
+
+html.note-screen-exit::view-transition-new(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
+html.app-screen-enter::view-transition-old(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
+html.app-screen-enter::view-transition-new(phone-screen) {
+	animation: app-screen-expand 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	mix-blend-mode: normal;
+	z-index: 1;
+}
+
+@keyframes home-screen-collapse {
+	to {
+		transform: scale(0);
+	}
+}
+
+@keyframes app-screen-expand {
+	from {
+		transform: scale(0);
+	}
+	to {
+		transform: scale(1);
+	}
+}
+
+@keyframes lock-screen-slide-down {
+	from {
+		transform: translateY(-100%);
+	}
+	to {
+		transform: translateY(0);
+	}
+}
+
+@keyframes lock-screen-slide-up {
 	to {
 		transform: translateY(-100%);
 	}
 }
 
+@keyframes notes-slide-in {
+	from {
+		transform: translateX(100%);
+	}
+	to {
+		transform: translateX(0);
+	}
+}
+
+@keyframes notes-slide-out {
+	to {
+		transform: translateX(100%);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
-	::view-transition-old(phone-screen) {
+	html.home-screen-exit::view-transition-old(phone-screen),
+	html.lock-screen-enter::view-transition-new(phone-screen),
+	html.lock-screen-exit::view-transition-old(phone-screen),
+	html.note-screen-enter::view-transition-new(phone-screen),
+	html.note-screen-exit::view-transition-old(phone-screen),
+	html.app-screen-enter::view-transition-new(phone-screen) {
 		animation: none;
 	}
 }
