@@ -11,7 +11,7 @@
 	inset: 0;
 	padding: var(--gradient-border-width);
 	border-radius: inherit;
-	background: linear-gradient(to top, #fffb 0%, #9ca3af66 15%, #9ca3af66 85%, #fffb 100%);
+	background: linear-gradient(to top, #fffd 0%, #9ca3af66 15%, #9ca3af66 85%, #fffd 100%);
 	-webkit-mask:
 		linear-gradient(#fff 0 0) content-box,
 		linear-gradient(#fff 0 0);
