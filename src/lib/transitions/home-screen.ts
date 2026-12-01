@@ -1,5 +1,19 @@
 import { onNavigate } from "$app/navigation";
 
+export function setAppTransitionOrigin(event: MouseEvent, phoneScreen: HTMLElement | null) {
+    const root = document.documentElement;
+    const bounds = phoneScreen?.getBoundingClientRect();
+    const hasPointerPosition = event.detail > 0 && bounds && bounds.width > 0 && bounds.height > 0;
+    const x = hasPointerPosition
+        ? Math.min(100, Math.max(0, ((event.clientX - bounds.left) / bounds.width) * 100))
+        : 50;
+    const y = hasPointerPosition
+        ? Math.min(100, Math.max(0, ((event.clientY - bounds.top) / bounds.height) * 100))
+        : 50;
+
+    root.style.setProperty("--app-transition-origin", `${x}% ${y}%`);
+}
+
 export function registerHomeScreenTransition() {
     onNavigate((navigation) => {
         const fromPath = navigation.from?.url.pathname;
@@ -34,7 +48,12 @@ export function registerHomeScreenTransition() {
                 await navigation.complete;
             });
 
-            const clearTransitionType = () => root.classList.remove(transitionType);
+            const clearTransitionType = () => {
+                root.classList.remove(transitionType);
+                if (transitionType === "app-screen-enter") {
+                    root.style.removeProperty("--app-transition-origin");
+                }
+            };
             transition.finished.then(clearTransitionType, clearTransitionType);
         });
     });
