@@ -24,7 +24,7 @@
 
 <section class="select-none cursor-pointer" onclick={() => goto("/home")}>
     <div class="bg-image">
-        <enhanced:img class="wallpaper select-none" src="#lib/images/wallpaper.jpg" alt="Wallpaper" />
+        <enhanced:img class="wallpaper select-none" src="#lib/images/wallpaper2.png" alt="Wallpaper" />
     </div>
     <div class="mt-20 flex flex-col items-center text-white">
         <p class="font-semibold text-lg">

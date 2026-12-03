@@ -24,10 +24,18 @@ export function registerHomeScreenTransition() {
         const toNotes = toPath === "/apps/notes";
         const fromNote = /^\/apps\/notes\/[^/]+\/?$/.test(fromPath ?? "");
         const toNote = /^\/apps\/notes\/[^/]+\/?$/.test(toPath ?? "");
+        const fromSettings = fromPath === "/apps/settings";
+        const toSettings = toPath === "/apps/settings";
+        const fromSettingsPage = /^\/apps\/settings\/(general|screentime)\/?$/.test(fromPath ?? "");
+        const toSettingsPage = /^\/apps\/settings\/(general|screentime)\/?$/.test(toPath ?? "");
         const transitionType = toPath === "/" && fromPath && fromPath !== "/"
             ? "lock-screen-enter"
             : fromPath === "/" && toPath === "/home"
                 ? "lock-screen-exit"
+                : fromSettings && toSettingsPage
+                    ? "settings-page-enter"
+                    : fromSettingsPage && toSettings
+                        ? "settings-page-exit"
                 : fromNotes && toNote
                     ? "note-screen-enter"
                     : fromNote && toNotes

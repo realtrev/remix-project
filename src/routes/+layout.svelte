@@ -7,9 +7,12 @@
     import HomeBar from '#lib/components/HomeBar.svelte';
     import { afterNavigate } from '$app/navigation';
     import { registerHomeScreenTransition } from '../lib/transitions/home-screen';
+    import { setScreenTimeState } from '../lib/screen-time.svelte';
 
 	let { children }: LayoutProps = $props();
 	let currentPage = $state("/");
+    let screenTimeState = $state({ isScreenTimeLimited: false });
+    setScreenTimeState(screenTimeState);
     registerHomeScreenTransition();
     afterNavigate(((p) => {
       currentPage = p?.to?.route?.id ?? "/";
@@ -54,7 +57,7 @@
     .phone-inside {
         width: 100%;
         border-radius: 58px;
-        background-color: white;
+        /*background-color: white;*/
         z-index: 20;
         margin: 12px;
         overflow: hidden;

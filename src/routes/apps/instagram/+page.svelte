@@ -2,7 +2,7 @@
     import Post from "./Post.svelte";
 
 </script>
-<section class="select-none">
+<section class="bg-white select-none">
     <div class="w-full overflow-y-scroll max-h-full min-h-full">
         <div class="py-16">
             <Post

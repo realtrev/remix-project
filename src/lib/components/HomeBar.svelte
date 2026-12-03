@@ -3,7 +3,7 @@
 
     let { currentPage } = $props();
 </script>
-{#if currentPage !== "/home"}
+{#if currentPage !== "/home" && currentPage !== "/off"}
     <div class="w-full h-5 cursor-grab -translate-y-full flex items-center justify-center" onclick={() => {
     console.log(currentPage);
     if (currentPage !== "/home") {

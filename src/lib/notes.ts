@@ -43,3 +43,26 @@ new Note(
   "Homework routine",
   "1. put phone on do not disturb\n2. set alarm for 1 hour\n3. homework done"
 )
+
+new Note(
+  "Citations",
+  `Instagram app icon - retrieved from the Google Play Store
+YouTube app icon - retrieved from the Google Play Store
+Notes app icon - retrieved from the Google Play Store
+Google Docs app icon - retrieved from the Google Play Store
+Google Slides app icon - retrieved from the Google Play Store
+Apple Music app icon - retrieved from the Google Play Store
+Giggles app icon - retrieved from the Google Play Store
+Google Chrome app icon - retrieved from the Google Play Store
+John app icon - retrieved from https://wallpapers.com/john-pork
+Fruit Ninja app icon - retrieved from the Google Play Store
+Google Maps app icon - retrieved from the Google Play Store
+Settings app icon - retrieved from the Apple website
+Gmail app icon - retrieved from the Google Play Store
+Spotify app icon - retrieved from the Google Play Store
+Firefox app icon - retrieved from the Google Play Store
+Camera app icon - designed by Apple
+Wallpapers - from wallpapercave.com
+The design of the phone is a parody of an iPhone. I take no credit for the inspiration for my design
+`
+)

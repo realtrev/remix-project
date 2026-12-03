@@ -62,6 +62,29 @@ html.lock-screen-exit::view-transition-new(phone-screen) {
 	z-index: 0;
 }
 
+html.settings-page-enter::view-transition-old(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
+html.settings-page-enter::view-transition-new(phone-screen) {
+	animation: notes-slide-in 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	mix-blend-mode: normal;
+	z-index: 1;
+}
+
+html.settings-page-exit::view-transition-old(phone-screen) {
+	animation: notes-slide-out 500ms cubic-bezier(0.32, 0.72, 0, 1) both;
+	z-index: 1;
+}
+
+html.settings-page-exit::view-transition-new(phone-screen) {
+	animation: none;
+	mix-blend-mode: normal;
+	z-index: 0;
+}
+
 html.note-screen-enter::view-transition-old(phone-screen) {
 	animation: none;
 	mix-blend-mode: normal;
@@ -147,6 +170,8 @@ html.app-screen-enter::view-transition-new(phone-screen) {
 	html.home-screen-exit::view-transition-old(phone-screen),
 	html.lock-screen-enter::view-transition-new(phone-screen),
 	html.lock-screen-exit::view-transition-old(phone-screen),
+	html.settings-page-enter::view-transition-new(phone-screen),
+	html.settings-page-exit::view-transition-old(phone-screen),
 	html.note-screen-enter::view-transition-new(phone-screen),
 	html.note-screen-exit::view-transition-old(phone-screen),
 	html.app-screen-enter::view-transition-new(phone-screen) {

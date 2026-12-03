@@ -14,18 +14,19 @@
     </div>
     <div class="w-full justify-between flex flex-col h-full">
         <div class="grid gap-x-8 gap-y-6 grid-cols-4 w-full mt-24 px-6">
-            <LabeledApp label="Instagram" link="/apps/instagram" icon="instagram.png" />
-            <LabeledApp label="YouTube" link="/apps/youtube" icon="youtube.png" />
+            <LabeledApp label="Instagram" link="/apps/instagram" icon="instagram.png" timeLimited />
+            <LabeledApp label="YouTube" link="/apps/youtube" icon="youtube.png" timeLimited />
             <LabeledApp label="Notes" link="/apps/notes" icon="notes.png" />
             <LabeledApp label="Docs" link="/apps/docs" icon="docs.png" />
 
             <LabeledApp label="Slides" link="/apps/slides" icon="slides.png" />
             <LabeledApp label="Music" link="/apps/music" icon="music.png" />
-            <LabeledApp label="Giggles" icon="giggles.jpg" link="https://googlegiggles.com" />
+            <LabeledApp label="Giggles" icon="giggles.jpg" link="/apps/aaa" timeLimited />
             <LabeledApp label="Chrome" link="/apps/chrome" icon="chrome.png" />
-            <LabeledApp label="John" link="/apps/john" icon="jpork.jpg" />
-            <LabeledApp label="Fruit Ninja" link="/apps/ninja" icon="fruit ninja.png" />
+            <LabeledApp label="John" link="/apps/john" icon="jpork.jpg" timeLimited />
+            <LabeledApp label="Fruit Ninja" link="/apps/ninja" icon="fruit ninja.png" timeLimited />
             <LabeledApp label="Settings" link="/apps/settings" />
+            <LabeledApp label="Maps" link="/apps/googmaps" icon="googmaps.jpg" />
         </div>
         <div class="w-full p-2 flex items-center justify-center">
             <div class="gradient-border flex gap-x-8 justify-center items-center grid-cols-4 w-full bg-white/40 py-6 px-4" style="border-radius: 45px;">
