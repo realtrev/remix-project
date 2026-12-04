@@ -13,7 +13,7 @@
             <p class="text-white opacity-65 text-lg text-center leading-6 mt-1" style="width: 250px;">You've reached your time limit for this app.</p>
         </div>
         <div class="w-full flex flex-col items-center justify-center my-20">
-            <button class="cursor-pointer bg-blue-500 w-96 h-12 rounded-full text-white font-semibold px-20 shrink-0 hover:scale-105 transition-all drop-shadow-lg" onclick={() => goto("/home")}>OK</button>
+            <button class="cursor-pointer bg-blue-500 h-12 rounded-full text-white font-semibold px-20 shrink-0 hover:scale-105 transition-all drop-shadow-lg w-min" onclick={() => goto("/home")}>OK</button>
         </div>
     </div>
 </section>
