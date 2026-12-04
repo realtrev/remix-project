@@ -8,7 +8,7 @@
         <enhanced:img class="wallpaper select-none opacity-80" src="#lib/images/wallpaper.jpg" alt="Wallpaper" />
     </div>
     <div class="w-full justify-between flex flex-col h-full">
-        <div class="grid gap-x-8 gap-y-6 grid-cols-4 w-full mt-24 px-6">
+        <div class="grid gap-y-6 grid-cols-4 w-full mt-24 px-6">
             <LabeledApp label="Instagram" link="/apps/instagram" icon="instagram.png" timeLimited />
             <LabeledApp label="YouTube" link="/apps/youtube" icon="youtube.png" timeLimited />
             <LabeledApp label="Notes" link="/apps/notes" icon="notes.png" />
@@ -26,7 +26,7 @@
             <LabeledApp label="TikTok" link="/apps/tiktok" icon="tiktok.png" timeLimited />
         </div>
         <div class="w-full p-2 flex items-center justify-center">
-            <div class="gradient-border flex gap-x-8 justify-center items-center grid-cols-4 w-full bg-white/40 py-6 px-4" style="border-radius: 45px;">
+            <div class="gradient-border flex justify-between items-center grid-cols-4 w-full bg-white/40 py-6 px-6" style="border-radius: 45px;">
                 <App link="/apps/spotify" icon="spotify.jpg" />
                 <App link="/apps/camera" icon="camera.png" />
                 <App link="/apps/nyt" icon="gmail.png" />
