@@ -8,7 +8,7 @@
         <enhanced:img class="wallpaper select-none opacity-80" src="#lib/images/wallpaper.jpg" alt="Wallpaper" />
     </div>
     <div class="w-full justify-between flex flex-col h-full">
-        <div class="grid gap-y-6 grid-cols-4 w-full mt-24 px-6">
+        <div class="grid gap-y-6 grid-cols-4 w-full mt-24 px-4">
             <LabeledApp label="Instagram" link="/apps/instagram" icon="instagram.png" timeLimited />
             <LabeledApp label="YouTube" link="/apps/youtube" icon="youtube.png" timeLimited />
             <LabeledApp label="Notes" link="/apps/notes" icon="notes.png" />
