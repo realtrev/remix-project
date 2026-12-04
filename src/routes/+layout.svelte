@@ -19,6 +19,10 @@
     }));
 </script>
 
+<svelte:head>
+	<title>Remix Project</title>
+</svelte:head>
+
 <div class="app">
     <div class="bg">
         <enhanced:img class="welcome-image select-none" src="#lib/images/desk.jpg" alt="Desk" />

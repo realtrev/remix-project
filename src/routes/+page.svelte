@@ -1,7 +1,4 @@
 <script lang="ts">
-    import { goto } from "$app/navigation";
-    import InfoBar from "#lib/components/InfoBar.svelte";
-
     let time: string = $state("");
     let date: string = $state("");
 
@@ -17,12 +14,7 @@
     updateTimeLoop();
 </script>
 
-<svelte:head>
-	<title>Home</title>
-	<meta name="description" />
-</svelte:head>
-
-<section class="select-none cursor-pointer" onclick={() => goto("/home")}>
+<section class="select-none">
     <div class="bg-image">
         <enhanced:img class="wallpaper select-none" src="#lib/images/wallpaper2.png" alt="Wallpaper" />
     </div>

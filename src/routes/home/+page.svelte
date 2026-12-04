@@ -3,11 +3,6 @@
     import LabeledApp from "#lib/components/LabeledApp.svelte";
 </script>
 
-<svelte:head>
-	<title>Home</title>
-	<meta name="description" />
-</svelte:head>
-
 <section class="select-none">
     <div class="bg-image">
         <enhanced:img class="wallpaper select-none opacity-80" src="#lib/images/wallpaper.jpg" alt="Wallpaper" />
@@ -27,6 +22,8 @@
             <LabeledApp label="Fruit Ninja" link="/apps/ninja" icon="fruit ninja.png" timeLimited />
             <LabeledApp label="Settings" link="/apps/settings" />
             <LabeledApp label="Maps" link="/apps/googmaps" icon="googmaps.jpg" />
+            <LabeledApp label="Tasks" link="/apps/googtasks" icon="googtasks.png" />
+            <LabeledApp label="TikTok" link="/apps/tiktok" icon="tiktok.png" timeLimited />
         </div>
         <div class="w-full p-2 flex items-center justify-center">
             <div class="gradient-border flex gap-x-8 justify-center items-center grid-cols-4 w-full bg-white/40 py-6 px-4" style="border-radius: 45px;">

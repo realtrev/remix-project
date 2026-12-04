@@ -29,7 +29,7 @@
     });
 </script>
 
-<div class="select-none info-bar w-full flex items-center justify-between h-14 absolute z-20" onclick={() => { if (currentPage != "/off") goto("/")}}>
+<div class="hover:cursor-grab select-none info-bar w-full flex items-center justify-between h-14 absolute z-20" onclick={() => { if (currentPage != "/off") goto("/")}}>
     <div style="width: 120px" class="pl-6 flex justify-center">
         <p class={`${textColor} font-semibold transition-all`}>
             {time}
