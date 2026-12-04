@@ -26,12 +26,11 @@
             <LabeledApp label="TikTok" link="/apps/tiktok" icon="tiktok.png" timeLimited />
         </div>
         <div class="w-full p-2 flex items-center justify-center">
-            <div class="gradient-border flex justify-between items-center grid-cols-4 w-full bg-white/40 py-6 px-6" style="border-radius: 45px;">
+            <div class="gradient-border flex justify-between items-center grid-cols-4 w-full bg-white/40 py-6 px-6" style="border-radius: 50px;">
                 <App link="/apps/spotify" icon="spotify.jpg" />
                 <App link="/apps/camera" icon="camera.png" />
                 <App link="/apps/nyt" icon="gmail.png" />
                 <App link="/apps/firefox" icon="firefox.png" />
-                <!-- <App link="/apps/settings" /> -->
             </div>
         </div>
     </div>
